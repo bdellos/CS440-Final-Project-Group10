@@ -1,7 +1,7 @@
 # CS440 Group 10 Final Project: GitSkills Challenge 1.2
 
 **What do developers codify in agent skills, and in which contexts do skills appear?**
-This is our entry for the [MSR 2027 Mining Challenge](https://2027.msrconf.org/track/msr-2027-mining-challenge). We study the [GitSkills dataset](https://huggingface.co/datasets/mvaccargiu/gitskills) of `SKILL.md` files mined from GitHub ([preprint](https://arxiv.org/pdf/2608.10906)) and build two taxonomies, then cross-tabulate them:
+We study the [GitSkills dataset](https://huggingface.co/datasets/mvaccargiu/gitskills) of `SKILL.md` files mined from GitHub ([preprint](https://arxiv.org/pdf/2608.10906)) and build two taxonomies, then cross-tabulate them:
 
 1. **Purpose**: what a skill codifies.
 2. **Context**: what kind of repository it lives in (operational project, catalog, template, demo, ...).
