@@ -20,7 +20,7 @@ No taxonomy of skill purposes exists yet, so we build one with **human-gated, ag
 
 More info: the full design and its rationale are in [docs/plan.md](docs/plan.md); progress and issue order are in [docs/roadmap.md](docs/roadmap.md).
 
-**Status:** done. Both codebooks are frozen (purpose v02, 14 categories; context v03, 6 categories), 1,000 skills are labeled for both, and the results are in [analysis/results/](analysis/results/). The report is in progress.
+**Status:** done. Both codebooks are frozen (purpose v02, 14 categories; context v03, 6 categories), 1,000 skills are labeled for both, and the results are in [analysis/results/](analysis/results/).
 
 ## Repository map
 
