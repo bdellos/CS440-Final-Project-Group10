@@ -7,8 +7,7 @@ It only fixes what a category describes, how many to aim for, and which codes ar
 ## Decisions (2026-11-25, Brendan)
 
 1. **Inputs: runs 4 and 5 only.** Run 4 is the open-coder agent (46 fine codes), run 5 is Brendan
-   (12 broad codes). Run 6 (Ryan) is not used: its category list was made with AI assistance (note
-   on run 6). It stays in the database and is disclosed in the report.
+   (12 broad codes). 
 2. **Axis: the kind of work a skill codifies.** A category is the activity or kind of knowledge
    the skill gives an agent: what the developer has written down for the agent to do or know (for
    example testing, review and validation, writing code, operating infrastructure). The subject
