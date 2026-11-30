@@ -125,14 +125,18 @@ def bar_figure(path, counts: Counter, total, title, xlabel):
     plt.close(fig)
 
 
-def heatmap_figure(path, table, prows, ccols, col_tot):
+def heatmap_figure(path, table, prows, ccols, col_tot, paper=False):
+    """paper=True: no title (the LaTeX caption carries it), white background, sized for a two-column
+    figure* (7 in wide), saved as vector PDF plus a 300 dpi PNG."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap
     share = [[table[p][c] / col_tot[c] if col_tot[c] else 0 for c in ccols] for p in prows]
     cmap = LinearSegmentedColormap.from_list("seq_blue", SEQ)
-    fig, ax = plt.subplots(figsize=(7.2, 0.36 * len(prows) + 1.6), dpi=200, facecolor=SURFACE)
+    bg = "#ffffff" if paper else SURFACE
+    fig, ax = plt.subplots(figsize=(7.0, 0.32 * len(prows) + 0.9) if paper else (7.2, 0.36 * len(prows) + 1.6),
+                           dpi=300 if paper else 200, facecolor=bg)
     vmax = max(max(r) for r in share) or 1
     ax.imshow(share, cmap=cmap, vmin=0, vmax=vmax, aspect="auto")
     ax.set_xticks(range(len(ccols)), [f"{c}\n(n={col_tot[c]})" for c in ccols], fontsize=8, color=INK)
@@ -142,7 +146,7 @@ def heatmap_figure(path, table, prows, ccols, col_tot):
         side.set_visible(False)
     ax.set_xticks([x - 0.5 for x in range(1, len(ccols))], minor=True)
     ax.set_yticks([y - 0.5 for y in range(1, len(prows))], minor=True)
-    ax.grid(which="minor", color=SURFACE, linewidth=2)
+    ax.grid(which="minor", color=bg, linewidth=2)
     ax.tick_params(which="minor", length=0)
     for i, p in enumerate(prows):
         for j, c in enumerate(ccols):
@@ -151,9 +155,12 @@ def heatmap_figure(path, table, prows, ccols, col_tot):
                 v = share[i][j]
                 ax.text(j, i, f"{v:.0%}\n{n}", ha="center", va="center", fontsize=6.5,
                         color="#ffffff" if v > vmax * 0.55 else INK)
-    ax.set_title("Purpose by repository context (column share, count)", loc="left", fontsize=10, color=INK)
+    if not paper:
+        ax.set_title("Purpose by repository context (column share, count)", loc="left", fontsize=10, color=INK)
     fig.tight_layout()
-    fig.savefig(path, facecolor=SURFACE)
+    fig.savefig(path, facecolor=bg)
+    if paper:
+        fig.savefig(Path(path).with_suffix(".pdf"), facecolor=bg)
     plt.close(fig)
 
 
@@ -260,6 +267,7 @@ def main():
     md += md_table(["Context", "Purpose", "Count", "Lift"],
                    [(f"`{c}`", f"`{p}`", k, f"{l:.2f}x") for l, p, c, k in sorted(lifts, reverse=True)[:12]])
     heatmap_figure(OUT / "fig_crosstab.png", table, prows, ccols, col_tot)
+    heatmap_figure(OUT / "fig_crosstab_paper.png", table, prows, ccols, col_tot, paper=True)  # + .pdf
 
     # language (#54)
     lc = Counter(r["language"] for r in rows)
